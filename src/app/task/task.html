@@ -1,18 +1,20 @@
-<p>{{ title }}</p>
-<button (click)="rename()">Rename</button>
-<button [disabled]="!canDelete" (click)="delete()">Delete</button>
-<br><br>
-<button (click)="addTask()">Add Task</button>
-<button (click)="deleteAllTask()">Delete All Tasks</button>
+<h2>Mes tâches</h2>
+
+<input #taskInput type="text" placeholder="Titre de la tâche..." (keydown.enter)="addTask(taskInput)" />
+<button type="button" (click)="addTask(taskInput)">Ajouter</button>
+<button type="button" [disabled]="count() === 0" (click)="deleteAllTask()">Tout supprimer</button>
+
 <p>{{ count() }} tâche(s)</p>
-@if (list.length > 0) {
+
+@if (count() === 0) {
+  <p class="empty">Aucune tâche pour l'instant</p>
+} @else {
   <ul>
-    @for (item of list; track item.id) {
-      <li [style.color]="item.title | color">
-        {{ item.id }} | {{ item.title | uppercase }} | {{ item.date | date }}
+    @for (task of tasks(); track task.id) {
+      <li [style.color]="task.title | color">
+        {{ task.title | uppercase }} | {{ task.date | date: 'dd/MM/yyyy' }}
+        <button type="button" (click)="deleteTask(task.id)">Supprimer</button>
       </li>
     }
   </ul>
-} @else {
-  <p class="empty">empty task for now</p>
 }

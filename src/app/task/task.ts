@@ -5,7 +5,7 @@ import { ColorPipe } from '../pipe/color-pipe';
 export interface TaskItem {
   id: number;
   title: string;
-  date?: Date;
+  date: Date;
 }
 
 @Component({
@@ -16,53 +16,25 @@ export interface TaskItem {
   styleUrl: './task.css',
 })
 export class Task {
-  i = 0;
-  title = 'task';
-  canDelete = false;
-  list: { id: number; title: string; date: Date }[] = [];
+  private nextId = 1;
 
   tasks = signal<TaskItem[]>([]);
   count = computed(() => this.tasks().length);
 
-  rename() {
-    this.title = 'Renamed Task';
-    this.canDelete = true;
+  addTask(input: HTMLInputElement) {
+    const title = input.value.trim();
+    if (!title) return;
+
+    const newTask: TaskItem = { id: this.nextId++, title, date: new Date() };
+    this.tasks.update((items) => [...items, newTask]);
+    input.value = '';
   }
 
-  delete() {
-    this.title = '';
-    this.canDelete = false;
-  }
-
-  add(task: TaskItem) {
-    this.tasks.update((items) => [...items, task]);
-  }
-
-  clear() {
-    this.tasks.set([]);
-  }
-
-  addTask() {
-    const sampleTitle = this.list.length % 2 === 0 ? 'Court' : 'Tache super longue';
-    const newItem: TaskItem = {
-      id: this.i++,
-      title: sampleTitle,
-      date: new Date(),
-    };
-
-    this.list.push({
-      id: newItem.id,
-      title: newItem.title,
-      date: newItem.date ?? new Date(),
-    });
-
-    this.add(newItem);
-    this.title = '';
+  deleteTask(id: number) {
+    this.tasks.update((items) => items.filter((task) => task.id !== id));
   }
 
   deleteAllTask() {
-    this.list = [];
-    this.i = 0;
-    this.clear();
+    this.tasks.set([]);
   }
 }
