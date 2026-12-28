@@ -16,9 +16,12 @@ export interface TaskItem {
   styleUrl: './task.css',
 })
 export class Task {
-  private nextId = 1;
+  private nextId = 3;
 
-  tasks = signal<TaskItem[]>([]);
+  tasks = signal<TaskItem[]>([
+    { id: 1, title: 'Lire', date: new Date() },
+    { id: 2, title: 'Terminer le TP Angular', date: new Date() },
+  ]);
   count = computed(() => this.tasks().length);
 
   addTask(input: HTMLInputElement) {
