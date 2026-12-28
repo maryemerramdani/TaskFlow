@@ -1,0 +1,7 @@
+<app-formulaire [(nom)]="nomUtilisateur" (envoye)="recevoir($event)" />
+
+<p>Nom côté parent : {{ nomUtilisateur() }}</p>
+
+@if (dernierEnvoi(); as contact) {
+  <p>Reçu par le parent : {{ contact.nom }} ({{ contact.email }})</p>
+}

@@ -4,7 +4,7 @@ import { About } from './about/about';
 import { Home } from './home/home';
 import { Courses } from './courses/courses';
 import { Catalogue } from './catalogue/catalogue';
-import { Formulaire } from './formulaire/formulaire';
+import { PageContact } from './page-contact/page-contact';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -12,5 +12,5 @@ export const routes: Routes = [
   { path: 'about', component: About },
   { path: 'courses', component: Courses },
   { path: 'catalogue', component: Catalogue },
-  { path: 'formulaire', component: Formulaire },
+  { path: 'formulaire', component: PageContact },
 ];

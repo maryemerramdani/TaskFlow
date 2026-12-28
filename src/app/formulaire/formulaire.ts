@@ -1,6 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, model, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ChampNom } from '../champ-nom/champ-nom';
+
+export interface Contact {
+  email: string;
+  nom: string;
+}
 
 @Component({
   selector: 'app-formulaire',
@@ -11,10 +16,11 @@ import { ChampNom } from '../champ-nom/champ-nom';
 })
 export class Formulaire {
   email = signal('');
-  nom = signal('');
+  nom = model('');
+  envoye = output<Contact>();
 
   envoyer() {
-    console.log('Email :', this.email(), '| Nom :', this.nom());
+    this.envoye.emit({ email: this.email(), nom: this.nom() });
   }
 
   effacer() {
