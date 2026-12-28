@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { Produit } from '../product-card/product-card';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PanierService {
   readonly articles = signal<Produit[]>([]);
 
@@ -13,6 +13,10 @@ export class PanierService {
 
   ajouter(produit: Produit) {
     this.articles.update((liste) => [...liste, produit]);
+  }
+
+  supprimer(position: number) {
+    this.articles.update((liste) => liste.filter((_, i) => i !== position));
   }
 
   vider() {
